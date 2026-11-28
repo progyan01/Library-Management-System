@@ -1,13 +1,7 @@
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 public class Library {
-    private static final Comparator<Loan> BY_DUE_DAY = Comparator.comparingInt(Loan::getDueDay)
-            .thenComparing(loan -> loan.getItem().getId());
+    private static final Comparator<Loan> BY_DUE_DAY = Comparator.comparingInt(Loan::getDueDay).thenComparing(loan -> loan.getItem().getId());
 
     private final Map<String, LibraryItem> items = new HashMap<>();
     private final Map<String, Member> members = new HashMap<>();
@@ -89,10 +83,10 @@ public class Library {
     }
 
     public List<LibraryItem> search(String text) {
-        String query = text.toLowerCase(Locale.ROOT);
+        String query = text.toLowerCase();
         List<LibraryItem> matches = new ArrayList<>();
         for (LibraryItem item : items.values()) {
-            if (item.getTitle().toLowerCase(Locale.ROOT).contains(query)) {
+            if (item.getTitle().toLowerCase().contains(query)) {
                 matches.add(item);
             }
         }

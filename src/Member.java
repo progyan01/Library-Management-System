@@ -1,6 +1,4 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public abstract class Member {
     private final String id;
@@ -21,7 +19,7 @@ public abstract class Member {
     }
 
     public List<Loan> getLoans() {
-        return Collections.unmodifiableList(loans);
+        return loans;
     }
 
     void checkCanBorrow() throws BorrowLimitExceededException {

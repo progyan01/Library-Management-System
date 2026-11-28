@@ -1,24 +1,23 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
     private final Library library = new Library();
 
     public static void main(String[] args) {
-        new Main().run();
-    }
-
-    private void run() {
+        Main app = new Main();
         Scanner input = new Scanner(System.in);
+
         while (input.hasNextLine()) {
             String line = input.nextLine();
             try {
-                execute(line);
-            } catch (LibraryException e) {
+                app.execute(line);
+            } 
+            catch (LibraryException e) {
                 System.out.println("ERROR " + e.getMessage());
             }
         }
+
+        input.close();
     }
 
     private void execute(String line) throws LibraryException {
